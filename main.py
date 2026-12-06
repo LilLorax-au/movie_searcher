@@ -1,12 +1,15 @@
+import asyncio
 
 
 
+async def main():
 
-def main():
+    
     pass
 
-
+async def load_structures(master_list: list, title_dict: dict):
+    return True
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
