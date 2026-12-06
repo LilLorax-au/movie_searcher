@@ -8,14 +8,14 @@ class Movie:
             self.parent = parent
 
     def __init__(self,
-                 movie_id: int,
-                 movie_type: str,
-                 title: str,
-                 director: str,
-                 release_year: int,
-                 p_rating: str,
-                 duration: str,
-                 genre: str,):
+                 movie_id: int = None,
+                 movie_type: str = None,
+                 title: str = None,
+                 director: str = None,
+                 release_year: int = None,
+                 p_rating: str = None,
+                 duration: str = None,
+                 genre: str = None,):
         self.movie_id = self._Node(movie_id, self)
         self.movie_type = self._Node(movie_type, self)
         self.title = self._Node(title, self)
