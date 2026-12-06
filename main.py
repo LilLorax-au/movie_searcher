@@ -1,4 +1,5 @@
 import asyncio
+from Utils import BinarySearchTree
 
 
 
@@ -7,7 +8,8 @@ async def main():
     
     pass
 
-async def load_structures(master_list: list, title_dict: dict):
+async def load_structures(master_list: list, title_dict: dict, index_tree: BinarySearchTree):
+
     return True
 
 
