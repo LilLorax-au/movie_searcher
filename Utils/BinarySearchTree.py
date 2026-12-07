@@ -112,6 +112,8 @@ class BinarySearchTree:
 
     def seek(self, value, node) -> _Node | None:
         """Binary Tree search, worse case of O(n) and aveg case of O(log n)"""
+        if node is None:
+            return None
         if node.value == value:
             return node
         else:

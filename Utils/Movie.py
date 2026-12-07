@@ -37,6 +37,7 @@ class Movie:
             return str(self.data)
 
 
+
     def __init__(self,
                  movie_id: int = None,
                  movie_type: str = None,
@@ -46,8 +47,8 @@ class Movie:
                  p_rating: str = None,
                  duration: str = None,
                  genre: str = None,
-                 rating: int = None,
-                 rating_count: int = None,):
+                 rating: float = 0,
+                 rating_count: int = 0,):
         self.movie_id = self._Node(movie_id, self)
         self.movie_type = self._Node(movie_type, self)
         self.title = self._Node(title, self)
@@ -65,10 +66,23 @@ class Movie:
         # Increment counter first, can help avoid 0 division error
         self.__rating_count.data += 1
         # Check if any ratings yet exist
-        if self.__rating is None:
+        if self.__rating is None or self.__rating == 0:
             self.__rating = self._Node(rating, self)
         else:
             # reverse avg, add in new rating and then find new avg
-            new_avg = ((self.__rating.data * self.__rating_count.data) + rating) / self.__rating.data
+            new_avg = ((self.__rating.data * (self.__rating_count.data - 1)) + rating) / self.__rating_count.data
             self.__rating = self._Node(new_avg, self)
 
+    def get_rating(self):
+        return self.__rating
+
+    def __str__(self):
+        return (f"ID: {self.movie_id}\n"
+                f"Type: {self.movie_type}\n"
+                f"Title: {self.title}\n"
+                f"Director: {self.director}\n"
+                f"Release_year: {self.release_year}\n"
+                f"Parental Rating: {self.p_rating}\n"
+                f"Duration: {self.duration}\n"
+                f"Genre: {self.genre}\n"
+                f"Rating: {self.__rating}/5\n")

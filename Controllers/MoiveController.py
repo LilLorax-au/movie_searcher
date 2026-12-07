@@ -24,7 +24,11 @@ class MovieController:
             movies: BTS
     ):
         """Return movie if found else return None"""
-        return movies.seek(movie_id, movies.root).value
+        result = movies.seek(movie_id, movies.root)
+        if result is not None:
+            return result.value
+        else:
+            return None
 
     @staticmethod
     def search_movie_id_linear(
@@ -46,15 +50,15 @@ class MovieController:
         left = 0
         right = len(movies) - 1
 
-        while left != right:
+        while left <= right:
             mid = (left + right) // 2
 
-            if movies[mid].movie_id.data == movie_id:
+            if movies[mid].movie_id == movie_id:
                 return movies[mid]
-            if movies[mid].movie_id.data < movie_id:
-                left = mid
+            if movies[mid].movie_id < movie_id:
+                left = mid + 1
             else:
-                right = mid
+                right = mid - 1
         return None
 
     @staticmethod
@@ -81,8 +85,8 @@ class MovieController:
         if len(movies) <= 1:
             return movies
         mid = len(movies) // 2
-        left = self.sort_movies_merge(movies[:mid])
-        right = self.sort_movies_merge(movies[mid:])
+        left = self.sort_movies_merge_id(movies[:mid])
+        right = self.sort_movies_merge_id(movies[mid:])
 
         return self.merge_movies(left, right)
 
@@ -92,7 +96,7 @@ class MovieController:
         i, j = 0, 0
         # Compare elements from both and add smaller one to the result
         while i < len(left) and j < len(right):
-            if left[i].movie_id.data < right[j].movie_id.data:
+            if left[i].movie_id <= right[j].movie_id:
                 result.append(left[i])
                 i += 1
             else:
@@ -113,7 +117,7 @@ class MovieController:
             movies: list[Movie],
     ):
         """Returns sorted list of movies based on year"""
-        return movies.sort(key=lambda movie: movie.year.data)
+        return movies.sort(key=lambda movie: movie.release_year.data)
 
     @staticmethod
     def sort_movies_rating(
@@ -159,6 +163,18 @@ class MovieController:
         filtered_movies = []
         for movie in movies:
             if movie.p_rating.data in rating_set:
+                filtered_movies.append(movie)
+        return filtered_movies
+
+    @staticmethod
+    def filter_movies_view_rating(
+            movies: list[Movie],
+            lowest_rating: float
+    ):
+        """Returns filtered list of movies based on view rating"""
+        filtered_movies = []
+        for movie in movies:
+            if movie.get_rating() >= lowest_rating:
                 filtered_movies.append(movie)
         return filtered_movies
 
