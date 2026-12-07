@@ -7,6 +7,36 @@ class Movie:
             self.data = data
             self.parent = parent
 
+        # This group of methods allows basic equivalent checks against the node by overriding object methods
+        def __eq__(self, other):
+            if isinstance(other, Movie._Node):
+                return self.data == other.data
+            return self.data == other
+
+        def __gt__(self, other):
+            if isinstance(other, Movie._Node):
+                return self.data > other.data
+            return self.data > other
+
+        def __lt__(self, other):
+            if isinstance(other, Movie._Node):
+                return self.data < other.data
+            return self.data < other
+
+        def __ge__(self, other):
+            if isinstance(other, Movie._Node):
+                return self.data >= other.data
+            return self.data >= other
+
+        def __le__(self, other):
+            if isinstance(other, Movie._Node):
+                return self.data <= other.data
+            return self.data <= other
+
+        def __str__(self):
+            return str(self.data)
+
+
     def __init__(self,
                  movie_id: int = None,
                  movie_type: str = None,

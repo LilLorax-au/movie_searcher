@@ -11,6 +11,9 @@ class BinarySearchTree:
     def __init__(self, value = None):
         self.root = self._Node(value)
 
+    def update_node(self, value, target_node: _Node) -> None:
+        target_node.value = value
+
     def insert(self, value: int, node: _Node = None) -> None:
         """Insert value into the tree, will be placed in order, worse case of O(n) and avg case of O(log n)"""
 
